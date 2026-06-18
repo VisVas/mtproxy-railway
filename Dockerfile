@@ -1,6 +1,5 @@
 FROM alexbers/mtprotoproxy:latest
 
-# Это принудительно заменяет настройки при сборке образа
-ENV SECRET=99a0cfc95c54de58d3d47c6d48b411f9
-ENV TLS_DOMAIN=yahoo.com
-ENV PORT=443
+# Передаем настройки через аргументы команды запуска
+# Это самый надежный способ для этого образа
+ENTRYPOINT ["/start.sh", "--secret=12febfb7808e0224cbbedd0bc851868d", "--tls-domain=yahoo.com", "--port=443"]
